@@ -28,15 +28,25 @@ final class LocalizationTests: XCTestCase {
             let sourceURL = sourceDirectory.appendingPathComponent("\(table).xcstrings")
             let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: sourceURL))
             XCTAssertEqual(catalog.sourceLanguage, "en", table)
-            XCTAssertFalse(catalog.strings.isEmpty, table)
+            let translatableStrings = catalog.strings.filter { $0.value.shouldTranslate != false }
+            XCTAssertFalse(translatableStrings.isEmpty, table)
 
             for language in languages {
                 let compiled = try compiledStrings(table, language: language)
-                XCTAssertEqual(Set(compiled.keys), Set(catalog.strings.keys), "\(table)/\(language)")
+                let expectedKeys = Set(translatableStrings.keys)
+                let compiledKeys = Set(compiled.keys)
+                XCTAssertTrue(
+                    expectedKeys.isSubset(of: compiledKeys),
+                    "Missing compiled keys for \(table)/\(language): \(expectedKeys.subtracting(compiledKeys))"
+                )
+                XCTAssertTrue(
+                    compiledKeys.isSubset(of: Set(catalog.strings.keys)),
+                    "Unexpected compiled keys for \(table)/\(language): \(compiledKeys.subtracting(catalog.strings.keys))"
+                )
 
-                for (key, entry) in catalog.strings {
+                for (key, entry) in translatableStrings {
                     let context = "\(table)/\(language): \(key)"
-                    guard let translation = entry.localizations[language]?.stringUnit else {
+                    guard let translation = entry.localizations?[language]?.stringUnit else {
                         XCTFail("Missing translation for \(context)")
                         continue
                     }
@@ -45,7 +55,7 @@ final class LocalizationTests: XCTestCase {
                     XCTAssertFalse(translation.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, context)
                     XCTAssertEqual(compiled[key], translation.value, context)
 
-                    let source = entry.localizations["en"]?.stringUnit.value ?? key
+                    let source = entry.localizations?["en"]?.stringUnit.value ?? key
                     XCTAssertEqual(formatArguments(in: translation.value), formatArguments(in: source), context)
                 }
             }
@@ -139,7 +149,8 @@ final class LocalizationTests: XCTestCase {
         let strings: [String: Entry]
 
         struct Entry: Decodable {
-            let localizations: [String: Localization]
+            let localizations: [String: Localization]?
+            let shouldTranslate: Bool?
         }
 
         struct Localization: Decodable {
