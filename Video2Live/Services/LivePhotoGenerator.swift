@@ -97,7 +97,7 @@ final class LivePhotoGenerator {
             output = .photos
         case .folder(let directoryURL):
             let suggestedName = project.sourceURL?.deletingPathExtension().lastPathComponent
-                ?? "Live Photo"
+                ?? ""
             let files = try LivePhotoExporter().exportPair(
                 heicURL: heicURL,
                 movURL: movURL,

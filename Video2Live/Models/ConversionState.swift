@@ -10,15 +10,15 @@ enum ConversionStage: Equatable {
     var title: String {
         switch self {
         case .preparing:
-            return "Preparing…"
+            return String(localized: "Preparing…")
         case .extractingCover:
-            return "Extracting cover…"
+            return String(localized: "Extracting cover…")
         case .encodingVideo:
-            return "Encoding video…"
+            return String(localized: "Encoding video…")
         case .validating:
-            return "Validating Live Photo…"
+            return String(localized: "Validating Live Photo…")
         case .saving:
-            return "Saving…"
+            return String(localized: "Saving…")
         }
     }
 }

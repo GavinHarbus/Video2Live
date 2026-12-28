@@ -15,7 +15,7 @@ struct AboutView: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("Video2LivePhoto")
+                    Text(verbatim: "Video2LivePhoto")
                         .font(.system(size: 30, weight: .bold, design: .rounded))
 
                     Text("Version \(appVersion) (\(buildNumber))")
@@ -33,7 +33,7 @@ struct AboutView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: 24) {
+            HStack(spacing: 20) {
                 privacyPoint("On-device", icon: "macbook")
                 privacyPoint("No tracking", icon: "eye.slash")
                 privacyPoint("Add-only Photos", icon: "photo.badge.plus")
@@ -52,18 +52,20 @@ struct AboutView: View {
                     Label("Website", systemImage: "globe")
                 }
                 .buttonStyle(.link)
+                .fixedSize()
 
                 Link(destination: Self.privacyPolicyURL) {
                     Label("Privacy", systemImage: "hand.raised")
                 }
                 .buttonStyle(.link)
+                .fixedSize()
             }
         }
         .padding(32)
-        .frame(width: 520)
+        .frame(width: 560)
     }
 
-    private func privacyPoint(_ title: String, icon: String) -> some View {
+    private func privacyPoint(_ title: LocalizedStringKey, icon: String) -> some View {
         Label(title, systemImage: icon)
             .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)

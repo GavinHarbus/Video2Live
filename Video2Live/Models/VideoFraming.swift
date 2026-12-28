@@ -11,7 +11,7 @@ enum OutputAspectRatio: String, CaseIterable, Identifiable {
     func title(for sourceSize: CGSize) -> String {
         switch self {
         case .original:
-            return "Original"
+            return String(localized: "Original")
         case .portrait:
             return "9:16"
         case .standard:

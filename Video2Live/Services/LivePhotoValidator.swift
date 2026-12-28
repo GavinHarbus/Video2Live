@@ -32,7 +32,7 @@ struct LivePhotoValidator {
     private func validateFile(at url: URL, label: String) throws {
         let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
         guard values.isRegularFile == true, (values.fileSize ?? 0) > 0 else {
-            throw V2LError.validationFailed("The \(label) file is empty or missing")
+            throw V2LError.validationFailed(String(localized: "The \(label) file is empty or missing"))
         }
     }
 
@@ -48,20 +48,20 @@ struct LivePhotoValidator {
               let identifier = makerApple[MetadataConstants.makerAppleAssetIdentifierKey]
                 as? String,
               identifier == expectedContentIdentifier else {
-            throw V2LError.validationFailed("The HEIC pairing identifier is missing or incorrect")
+            throw V2LError.validationFailed(String(localized: "The HEIC pairing identifier is missing or incorrect"))
         }
     }
 
     private func validateVideoTrack(in asset: AVURLAsset) async throws {
         let tracks = try await asset.loadTracks(withMediaType: .video)
         guard let track = tracks.first else {
-            throw V2LError.validationFailed("The MOV has no video track")
+            throw V2LError.validationFailed(String(localized: "The MOV has no video track"))
         }
 
         let descriptions = try await track.load(.formatDescriptions)
         guard let description = descriptions.first,
               CMFormatDescriptionGetMediaSubType(description) == kCMVideoCodecType_H264 else {
-            throw V2LError.validationFailed("The MOV video is not encoded as H.264")
+            throw V2LError.validationFailed(String(localized: "The MOV video is not encoded as H.264"))
         }
     }
 
@@ -72,7 +72,7 @@ struct LivePhotoValidator {
         guard actualSeconds.isFinite,
               expectedSeconds.isFinite,
               abs(actualSeconds - expectedSeconds) <= 0.1 else {
-            throw V2LError.validationFailed("The MOV duration does not match the selected clip")
+            throw V2LError.validationFailed(String(localized: "The MOV duration does not match the selected clip"))
         }
     }
 
@@ -88,7 +88,7 @@ struct LivePhotoValidator {
         )
         guard let item = items.first,
               try await item.load(.stringValue) == expectedContentIdentifier else {
-            throw V2LError.validationFailed("The MOV pairing identifier is missing or incorrect")
+            throw V2LError.validationFailed(String(localized: "The MOV pairing identifier is missing or incorrect"))
         }
     }
 
@@ -119,12 +119,12 @@ struct LivePhotoValidator {
 
                 let difference = abs(group.timeRange.start.seconds - expectedStillImageTime.seconds)
                 guard difference <= 1.0 / 15.0 else {
-                    throw V2LError.validationFailed("The MOV cover-frame time is incorrect")
+                    throw V2LError.validationFailed(String(localized: "The MOV cover-frame time is incorrect"))
                 }
                 return
             }
         }
 
-        throw V2LError.validationFailed("The MOV cover-frame metadata is missing")
+        throw V2LError.validationFailed(String(localized: "The MOV cover-frame metadata is missing"))
     }
 }
