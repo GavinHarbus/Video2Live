@@ -58,7 +58,7 @@ final class AuxiliaryWindowPresenter {
     func showAbout() {
         if aboutWindowController == nil {
             aboutWindowController = makeWindow(
-                title: "About Video2LivePhoto",
+                title: String(localized: "About Video2LivePhoto"),
                 id: "about",
                 content: AboutView()
             )
@@ -98,7 +98,7 @@ struct Video2LiveApp: App {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        WindowGroup("Video2LivePhoto", id: "main") {
+        WindowGroup(Text(verbatim: "Video2LivePhoto"), id: "main") {
             ContentView()
         }
         .defaultSize(width: 720, height: 520)
@@ -112,8 +112,10 @@ struct Video2LiveApp: App {
             }
 
             CommandGroup(before: .windowList) {
-                Button("Video2LivePhoto") {
+                Button {
                     openWindow(id: "main")
+                } label: {
+                    Text(verbatim: "Video2LivePhoto")
                 }
                 .keyboardShortcut("0", modifiers: .command)
 

@@ -30,9 +30,12 @@
 		A10021 /* VideoCompositionBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10023 /* VideoCompositionBuilder.swift */; };
 		A10022 /* FramingControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10024 /* FramingControlsView.swift */; };
 		A10023 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10025 /* PrivacyInfo.xcprivacy */; };
+		A10024 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10026 /* Localizable.xcstrings */; };
+		A10025 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10027 /* InfoPlist.xcstrings */; };
 		A20001 /* VideoProjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20001 /* VideoProjectTests.swift */; };
 		A20002 /* LivePhotoExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20002 /* LivePhotoExporterTests.swift */; };
 		A20003 /* LivePhotoPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20003 /* LivePhotoPipelineTests.swift */; };
+		A20004 /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20004 /* LocalizationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,10 +75,13 @@
 		B10023 /* VideoCompositionBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCompositionBuilder.swift; sourceTree = "<group>"; };
 		B10024 /* FramingControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramingControlsView.swift; sourceTree = "<group>"; };
 		B10025 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10026 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B10027 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		B20000 /* Video2LiveTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Video2LiveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20001 /* VideoProjectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoProjectTests.swift; sourceTree = "<group>"; };
 		B20002 /* LivePhotoExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePhotoExporterTests.swift; sourceTree = "<group>"; };
 		B20003 /* LivePhotoPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePhotoPipelineTests.swift; sourceTree = "<group>"; };
+		B20004 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -110,6 +116,8 @@
 			children = (
 				B10001 /* Video2LiveApp.swift */,
 				B10017 /* Info.plist */,
+				B10027 /* InfoPlist.xcstrings */,
+				B10026 /* Localizable.xcstrings */,
 				B10025 /* PrivacyInfo.xcprivacy */,
 				B10018 /* Video2Live.entitlements */,
 				B10016 /* Assets.xcassets */,
@@ -184,6 +192,7 @@
 				B20001 /* VideoProjectTests.swift */,
 				B20002 /* LivePhotoExporterTests.swift */,
 				B20003 /* LivePhotoPipelineTests.swift */,
+				B20004 /* LocalizationTests.swift */,
 			);
 			path = Video2LiveTests;
 			sourceTree = "<group>";
@@ -251,6 +260,12 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				"zh-Hant",
+				ja,
+				ko,
+				de,
+				fr,
 			);
 			mainGroup = D10000;
 			productRefGroup = D10006 /* Products */;
@@ -270,6 +285,8 @@
 			files = (
 				A10016 /* Assets.xcassets in Resources */,
 				A10023 /* PrivacyInfo.xcprivacy in Resources */,
+				A10024 /* Localizable.xcstrings in Resources */,
+				A10025 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,6 +328,7 @@
 				A20001 /* VideoProjectTests.swift in Sources */,
 				A20002 /* LivePhotoExporterTests.swift in Sources */,
 				A20003 /* LivePhotoPipelineTests.swift in Sources */,
+				A20004 /* LocalizationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -452,13 +470,8 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3BH5G8D2F6;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Video2Live/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Video2LivePhoto;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Gavin Schnee Studio. All Rights Reserved.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Video2LivePhoto needs permission to save Live Photos to your Photos library.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -482,13 +495,8 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3BH5G8D2F6;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Video2Live/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Video2LivePhoto;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Gavin Schnee Studio. All Rights Reserved.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Video2LivePhoto needs permission to save Live Photos to your Photos library.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -507,7 +515,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 3BH5G8D2F6;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.video2live.appTests;
@@ -523,7 +531,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 3BH5G8D2F6;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.video2live.appTests;

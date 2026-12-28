@@ -36,7 +36,7 @@ struct ContentView: View {
                 videoEditorView
             }
         }
-        .frame(minWidth: 600, minHeight: 420)
+        .frame(minWidth: 680, minHeight: 420)
         .onChange(of: droppedURL) { _, newURL in
             if let url = newURL {
                 analyzeVideo(url: url)
@@ -110,10 +110,8 @@ struct ContentView: View {
                                 .buttonStyle(.plain)
                                 .padding(10)
                                 .disabled(!canPreview)
-                                .help(isPreviewing ? "Stop Live Photo preview" : "Play Live Photo preview")
-                                .accessibilityLabel(
-                                    isPreviewing ? "Stop Live Photo preview" : "Play Live Photo preview"
-                                )
+                                .help(previewActionLabel)
+                                .accessibilityLabel(previewActionLabel)
                             }
                         }
                     }
@@ -125,7 +123,7 @@ struct ContentView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .accessibilityLabel("Press and hold the video preview to play the Live Photo")
+                        .accessibilityLabel(previewHint)
                 }
             }
 
@@ -323,7 +321,7 @@ struct ContentView: View {
                 guard playerSetupID == operationID else { return }
                 project.state = .failed(
                     kind: .analysis,
-                    message: "Couldn’t prepare the video preview. \(error.localizedDescription)"
+                    message: String(localized: "Couldn’t prepare the video preview. \(error.localizedDescription)")
                 )
             }
         }
@@ -421,7 +419,11 @@ struct ContentView: View {
         canPreview && project.framing.cropAxis(in: project.naturalSize) != .none
     }
 
-    private var previewHint: String {
+    private var previewActionLabel: LocalizedStringKey {
+        isPreviewing ? "Stop Live Photo preview" : "Play Live Photo preview"
+    }
+
+    private var previewHint: LocalizedStringKey {
         canRepositionCrop ? "Drag the preview to reposition the crop" : "Press and hold the preview to play"
     }
 
@@ -431,7 +433,7 @@ struct ContentView: View {
 
     private var cropPositionAccessibilityValue: String {
         let percentage = Int(((project.framing.position + 1) / 2 * 100).rounded())
-        return "\(percentage) percent"
+        return String(localized: "\(percentage) percent")
     }
 
     private func previewDragGesture(in containerSize: CGSize) -> some Gesture {
@@ -562,9 +564,9 @@ struct ContentView: View {
 
     private func chooseExportFolder() {
         let panel = NSOpenPanel()
-        panel.title = "Export Live Photo Pair"
-        panel.message = "Choose a folder for the matching HEIC and MOV files."
-        panel.prompt = "Export"
+        panel.title = String(localized: "Export Live Photo Pair")
+        panel.message = String(localized: "Choose a folder for the matching HEIC and MOV files.")
+        panel.prompt = String(localized: "Export")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
@@ -578,20 +580,20 @@ struct ContentView: View {
     private var completionMessage: String {
         switch completedOutput {
         case .photos:
-            return "Live Photo saved to Photos!"
+            return String(localized: "Live Photo saved to Photos!")
         case .files:
-            return "Live Photo pair exported!"
+            return String(localized: "Live Photo pair exported!")
         case nil:
-            return "Live Photo created!"
+            return String(localized: "Live Photo created!")
         }
     }
 
     private var completionActionLabel: String? {
         switch completedOutput {
         case .photos:
-            return "Open Photos"
+            return String(localized: "Open Photos")
         case .files:
-            return "Show in Finder"
+            return String(localized: "Show in Finder")
         case nil:
             return nil
         }

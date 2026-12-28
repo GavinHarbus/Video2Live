@@ -26,7 +26,8 @@ struct FramingControlsView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(width: 240)
+            .frame(minWidth: 240)
+            .fixedSize(horizontal: true, vertical: false)
 
             if cropAxis != .none {
                 Button {
@@ -52,7 +53,9 @@ struct FramingControlsView: View {
             .toggleStyle(.button)
             .buttonStyle(.borderless)
             .disabled(!sourceHasAudio)
-            .help(sourceHasAudio ? "Include audio" : "Source video has no audio")
+            .help(
+                sourceHasAudio ? String(localized: "Include audio") : String(localized: "Source video has no audio")
+            )
 
             Spacer(minLength: 0)
         }
@@ -60,8 +63,8 @@ struct FramingControlsView: View {
     }
 
     private var audioLabel: String {
-        guard sourceHasAudio else { return "No Audio" }
-        return includesAudio ? "Sound" : "Muted"
+        guard sourceHasAudio else { return String(localized: "No Audio") }
+        return includesAudio ? String(localized: "Sound") : String(localized: "Muted")
     }
 
     private var audioIcon: String {

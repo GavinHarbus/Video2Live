@@ -40,7 +40,7 @@ struct ConvertButton: View {
                     .foregroundStyle(.secondary)
                 ProgressView(value: progress)
                     .frame(width: 140)
-                Text("\(Int(progress * 100))%")
+                Text(progress, format: .percent.precision(.fractionLength(0)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -69,7 +69,7 @@ struct ConvertButton: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
-                        .frame(maxWidth: 320, alignment: .leading)
+                        .frame(maxWidth: 360, alignment: .leading)
                         .help(message)
                 }
                 HStack(spacing: 8) {
@@ -106,11 +106,11 @@ struct ConvertButton: View {
     private func failureTitle(for kind: ConversionFailureKind) -> String {
         switch kind {
         case .analysis:
-            return "Couldn’t open video"
+            return String(localized: "Couldn’t open video")
         case .photosPermission:
-            return "Photos permission required"
+            return String(localized: "Photos permission required")
         case .conversion:
-            return "Conversion failed"
+            return String(localized: "Conversion failed")
         }
     }
 

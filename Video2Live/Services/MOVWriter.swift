@@ -36,7 +36,7 @@ struct MOVWriter {
 
         let videoTracks = try await composition.loadTracks(withMediaType: .video)
         guard let videoTrack = videoTracks.first else {
-            throw V2LError.movExportFailed("No video track in composition")
+            throw V2LError.movExportFailed(String(localized: "No video track in composition"))
         }
 
         let renderConfiguration = try await VideoCompositionBuilder().makeConfiguration(
@@ -47,12 +47,12 @@ struct MOVWriter {
             renderSize: renderConfiguration.geometry.renderSize
         )
         guard writer.canApply(outputSettings: videoSettings, forMediaType: .video) else {
-            throw V2LError.movExportFailed("H.264 encoding is not available for this video")
+            throw V2LError.movExportFailed(String(localized: "H.264 encoding is not available for this video"))
         }
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)
         videoInput.expectsMediaDataInRealTime = false
         guard writer.canAdd(videoInput) else {
-            throw V2LError.movExportFailed("The video track cannot be written as QuickTime media")
+            throw V2LError.movExportFailed(String(localized: "The video track cannot be written as QuickTime media"))
         }
         writer.add(videoInput)
 
@@ -62,12 +62,12 @@ struct MOVWriter {
         if let audioTrack = audioTracks.first {
             let settings = try await makeAudioSettings(for: audioTrack)
             guard writer.canApply(outputSettings: settings.writer, forMediaType: .audio) else {
-                throw V2LError.movExportFailed("AAC encoding is not available for this audio track")
+                throw V2LError.movExportFailed(String(localized: "AAC encoding is not available for this audio track"))
             }
             let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings.writer)
             input.expectsMediaDataInRealTime = false
             guard writer.canAdd(input) else {
-                throw V2LError.movExportFailed("The audio track cannot be encoded as AAC")
+                throw V2LError.movExportFailed(String(localized: "The audio track cannot be encoded as AAC"))
             }
             writer.add(input)
             audioInput = input
@@ -76,7 +76,7 @@ struct MOVWriter {
 
         let metadataInput = try makeStillImageMetadataInput()
         guard writer.canAdd(metadataInput) else {
-            throw V2LError.movExportFailed("The Live Photo metadata track cannot be written")
+            throw V2LError.movExportFailed(String(localized: "The Live Photo metadata track cannot be written"))
         }
         writer.add(metadataInput)
         let metadataAdaptor = AVAssetWriterInputMetadataAdaptor(assetWriterInput: metadataInput)
@@ -103,14 +103,16 @@ struct MOVWriter {
             )
             output.alwaysCopiesSampleData = false
             guard reader.canAdd(output) else {
-                throw V2LError.movExportFailed("The audio track cannot be decoded")
+                throw V2LError.movExportFailed(String(localized: "The audio track cannot be decoded"))
             }
             reader.add(output)
             audioOutput = output
         }
 
         guard writer.startWriting() else {
-            throw V2LError.movExportFailed(writer.error?.localizedDescription ?? "Failed to start writing")
+            throw V2LError.movExportFailed(
+                writer.error?.localizedDescription ?? String(localized: "Failed to start writing")
+            )
         }
         writer.startSession(atSourceTime: .zero)
 
@@ -123,13 +125,17 @@ struct MOVWriter {
             )
         ) else {
             writer.cancelWriting()
-            throw V2LError.movExportFailed(writer.error?.localizedDescription ?? "Failed to write Live Photo metadata")
+            throw V2LError.movExportFailed(
+                writer.error?.localizedDescription ?? String(localized: "Failed to write Live Photo metadata")
+            )
         }
         metadataInput.markAsFinished()
 
         guard reader.startReading() else {
             writer.cancelWriting()
-            throw V2LError.movExportFailed(reader.error?.localizedDescription ?? "Failed to start reading media")
+            throw V2LError.movExportFailed(
+                reader.error?.localizedDescription ?? String(localized: "Failed to start reading media")
+            )
         }
 
         let cancellableReader = UnsafeSendableBox(reader)
@@ -172,7 +178,9 @@ struct MOVWriter {
         await writer.finishWriting()
 
         guard writer.status == .completed else {
-            throw V2LError.movExportFailed(writer.error?.localizedDescription ?? "Failed to finish writing")
+            throw V2LError.movExportFailed(
+                writer.error?.localizedDescription ?? String(localized: "Failed to finish writing")
+            )
         }
     }
 
@@ -197,7 +205,7 @@ struct MOVWriter {
         let formatDescriptions = try await track.load(.formatDescriptions)
         guard let description = formatDescriptions.first,
               let basicDescription = CMAudioFormatDescriptionGetStreamBasicDescription(description)?.pointee else {
-            throw V2LError.movExportFailed("The audio format could not be read")
+            throw V2LError.movExportFailed(String(localized: "The audio format could not be read"))
         }
 
         let sampleRate = min(max(basicDescription.mSampleRate, 8_000), 96_000)
@@ -233,7 +241,7 @@ struct MOVWriter {
         let sourceVideoRange = try await sourceVideoTrack.load(.timeRange)
         let videoRange = CMTimeRangeGetIntersection(timeRange, otherRange: sourceVideoRange)
         guard videoRange.isValid, !videoRange.isEmpty else {
-            throw V2LError.movExportFailed("The selected range is outside the video track")
+            throw V2LError.movExportFailed(String(localized: "The selected range is outside the video track"))
         }
 
         let composition = AVMutableComposition()
@@ -241,7 +249,7 @@ struct MOVWriter {
             withMediaType: .video,
             preferredTrackID: kCMPersistentTrackID_Invalid
         ) else {
-            throw V2LError.movExportFailed("Failed to create the video track")
+            throw V2LError.movExportFailed(String(localized: "Failed to create the video track"))
         }
         try compositionVideoTrack.insertTimeRange(videoRange, of: sourceVideoTrack, at: .zero)
         compositionVideoTrack.preferredTransform = try await sourceVideoTrack.load(.preferredTransform)
@@ -258,7 +266,7 @@ struct MOVWriter {
                     withMediaType: .audio,
                     preferredTrackID: kCMPersistentTrackID_Invalid
                 ) else {
-                    throw V2LError.movExportFailed("Failed to create the audio track")
+                    throw V2LError.movExportFailed(String(localized: "Failed to create the audio track"))
                 }
 
                 let insertionTime = CMTimeSubtract(audioRange.start, videoRange.start)
@@ -290,7 +298,7 @@ struct MOVWriter {
         )
 
         guard status == noErr, let formatDescription else {
-            throw V2LError.movExportFailed("Failed to create the Live Photo metadata format")
+            throw V2LError.movExportFailed(String(localized: "Failed to create the Live Photo metadata format"))
         }
 
         return AVAssetWriterInput(
@@ -337,7 +345,8 @@ struct MOVWriter {
                         guard input.value.append(sampleBuffer) else {
                             input.value.markAsFinished()
                             continuation.resume(throwing: V2LError.movExportFailed(
-                                writer.value.error?.localizedDescription ?? "Failed to append media data"
+                                writer.value.error?.localizedDescription
+                                    ?? String(localized: "Failed to append media data")
                             ))
                             return
                         }
@@ -346,7 +355,8 @@ struct MOVWriter {
 
                         if reader.value.status == .failed {
                             continuation.resume(throwing: V2LError.movExportFailed(
-                                reader.value.error?.localizedDescription ?? "Failed while reading media data"
+                                reader.value.error?.localizedDescription
+                                    ?? String(localized: "Failed while reading media data")
                             ))
                         } else if reader.value.status == .cancelled {
                             continuation.resume(throwing: CancellationError())

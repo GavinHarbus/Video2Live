@@ -51,7 +51,8 @@ struct TimelineScrubberView: View {
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
-                    .frame(width: 180)
+                    .frame(minWidth: 180)
+                    .fixedSize(horizontal: true, vertical: false)
                 } else {
                     Label("Cover", systemImage: "photo")
                         .font(.caption)
@@ -158,7 +159,7 @@ struct TimelineScrubberView: View {
                 )
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(
-                    editingMode == .clip ? "Selected clip" : "Cover frame"
+                    editingMode == .clip ? String(localized: "Selected clip") : String(localized: "Cover frame")
                 )
                 .accessibilityValue(accessibilityValue)
                 .accessibilityAdjustableAction { direction in
@@ -211,7 +212,9 @@ struct TimelineScrubberView: View {
 
     private var accessibilityValue: String {
         if editingMode == .clip, canTrim {
-            return "\(formatTime(displayedRangeStart)) to \(formatTime(displayedRangeStart + rangeDuration))"
+            let start = formatTime(displayedRangeStart)
+            let end = formatTime(displayedRangeStart + rangeDuration)
+            return String(localized: "\(start) to \(end)")
         }
         return formatTime(displayedCoverTime)
     }
