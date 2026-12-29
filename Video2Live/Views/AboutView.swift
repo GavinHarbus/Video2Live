@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct AboutView: View {
-    static let privacyPolicyURL = URL(string: "https://gavinschneestudio.org/privacy.html")!
+    static let websiteURL = URL(string: "https://gavinschneestudio.org/products/video2live.html")!
+    static let privacyPolicyURL = URL(string: "https://gavinschneestudio.org/privacy.html#video2livephoto")!
 
     private let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
@@ -48,7 +49,7 @@ struct AboutView: View {
 
                 Spacer()
 
-                Link(destination: URL(string: "https://gavinschneestudio.org/")!) {
+                Link(destination: Self.websiteURL) {
                     Label("Website", systemImage: "globe")
                 }
                 .buttonStyle(.link)
